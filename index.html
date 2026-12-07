@@ -133,9 +133,9 @@ addEventListener('scroll',()=>{$('bar').style.width=(scrollY/(document.documentE
 let bn=false;document.querySelectorAll('[data-bn]').forEach(e=>e.dataset.en=e.innerHTML);
 $('lang').onclick=()=>{bn=!bn;document.documentElement.lang=bn?'bn':'en';document.querySelectorAll('[data-bn]').forEach(e=>e.innerHTML=bn?e.dataset.bn:e.dataset.en);$('lang').textContent=bn?'English':'বাংলা'};
 $('cvBtn').onclick=()=>{document.body.classList.add('pcv');print();setTimeout(()=>document.body.classList.remove('pcv'),500)};
-(async()=>{try{const mod=await import('https://cdn.jsdelivr.net/npm/counterapi/dist/counter.esm.min.js');const c=new mod.Counter({workspace:'tanvir-hawlader-portfolio',timeout:7000});let seen=false;try{seen=sessionStorage.getItem('pv')}catch(e){}
+(async()=>{try{const mod=await import('https://cdn.jsdelivr.net/npm/counterapi/dist/counter.esm.min.js');const c=new mod.Counter({workspace:'tanvir-hawlader-portfolio',accessToken:'ut_hoSduOYDuio2NTJjULnCsy5M806MCzS1leocdroq',timeout:7000});let seen=false;try{seen=sessionStorage.getItem('pv')}catch(e){}
 const r=seen?await c.get('portfolio-page-views'):await c.up('portfolio-page-views');try{sessionStorage.setItem('pv','1')}catch(e){}
-const v=r.value??r.data?.value??r.data;if(v==null)throw 0;$('vc').textContent=Number(v).toLocaleString();$('cs').textContent='Total page views · one count per visit'}catch(e){$('vc').textContent='—';$('cs').textContent='Counter is offline right now'}})();
+const d=r&&r.data;const v=(r&&r.value!=null)?r.value:(d&&d.up_count!=null?d.up_count-(d.down_count||0):null);if(v==null||isNaN(Number(v)))throw new Error('Unexpected counter response: '+JSON.stringify(r));$('vc').textContent=Number(v).toLocaleString();$('cs').textContent='Total page views · one count per visit'}catch(e){console.error('[Visitor counter] failed:',e&&e.message||e,{status:e&&e.status,code:e&&e.code,details:e&&(e.data||e.response||e.details)},e);$('vc').textContent='—';$('cs').textContent='Counter is offline right now'}})();
 </script>
 </body>
 </html>
